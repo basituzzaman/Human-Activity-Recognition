@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+dataset/
+processed_data/
+
+models/mediapipe_random_forest.joblib
+results/cnn_lstm/*_features.npy
