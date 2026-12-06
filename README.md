@@ -12,18 +12,31 @@ UCF101 video dataset:
 
 | Approach | Accuracy | Macro F1 | Weighted F1 |
 |---|---:|---:|---:|
-| CNN | 25.25% | 0.2207 | 0.2225 |
-| CNN-LSTM | 31.47% | 0.2863 | 0.2939 |
-| MediaPipe Pose + Random Forest | 12.81% | 0.1293 | 0.1327 |
+| CNN | 18.41% | 0.1509 | 0.1473 |
+| CNN-LSTM | 26.00% | 0.2429 | 0.2425 |
+| MediaPipe Pose + Random Forest | 17.41% | 0.1567 | 0.1629 |
 
-The CNN-LSTM had the highest measured test accuracy. These are the results
-from the saved experiment outputs; they are not a guarantee of performance on
-other data or runs.
+The CNN-LSTM had the highest measured test accuracy in this run. These results
+are from the saved experiment outputs; they are not a guarantee of performance
+on other data or runs.
+
+## Experiment settings
+
+- The CNN and CNN-LSTM use the same reproducible sample of 40 training videos
+  per class (4,040 videos total), selected with random seed 42. The validation
+  and test splits remain unchanged.
+- Both neural models train for 20 epochs. CNN-LSTM uses eight ordered frames
+  per video.
+- The pose pipeline samples three evenly spaced frames per video and summarizes
+  pose and movement features before fitting a 300-tree Random Forest.
+- The Random Forest uses the full training split, while the neural models use
+  4,040 training videos. Their results are therefore not a perfectly
+  like-for-like comparison.
 
 ## Important limitations
 
-- The pose model uses one sampled frame per video. It is a static-pose baseline,
-  not a temporal pose model; it does not represent movement across frames.
+- The pose model summarizes three sampled frames rather than learning a full
+  temporal sequence, so its movement representation is limited.
 - CNN training uses the middle cached frame, while CNN test predictions average
   predictions over 16 frames.
 - The recorded training and inference times cover different parts of each
@@ -41,7 +54,8 @@ other data or runs.
 - `models/`: small CNN models and the MediaPipe Pose Landmarker asset.
 
 The UCF101 videos, preprocessed frame caches, Python virtual environment, and
-the 858 MB MediaPipe Random Forest model are not stored in this repository.
+the approximately 1.2 GB MediaPipe Random Forest model are not stored in this
+repository.
 Obtain the dataset separately and place the extracted videos at:
 
 ```text
