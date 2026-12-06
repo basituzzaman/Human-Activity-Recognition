@@ -1,0 +1,2 @@
+model,epochs_completed,best_epoch,train_accuracy,validation_accuracy,train_validation_gap,macro_precision,macro_recall,macro_f1,weighted_f1
+baseline_cnn_lstm_20_epochs_best_validation_checkpoint,20,16,0.9527478171545968,0.585812356979405,0.36693546017519174,0.5509378494766974,0.572523686299716,0.5499713423153362,0.5634733390440291

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#71849A"/></marker>
+  <style>text{font-family:Arial,Helvetica,sans-serif}.title{font-size:27px;font-weight:700;fill:#183153}.subtitle{font-size:16px;fill:#52657A}.card-title{font-size:18px;font-weight:700;fill:#183153}.body{font-size:14px;fill:#52657A}.small{font-size:13px;fill:#52657A}.connector{fill:none;stroke:#71849A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}</style>
+</defs>
+<rect width="1600" height="1040" fill="#F5F7FB"/>
+<text class="title" x="65" y="60">UCF101 HUMAN ACTIVITY RECOGNITION</text>
+<text class="subtitle" x="67" y="96">Experimental workflow | 20 selected classes | validation-based comparison</text>
+
+<rect x="70" y="155" width="360" height="130" rx="17" fill="#DCEBFA" stroke="#B7C7D8" stroke-width="2"/>
+<text x="250.0" y="189" text-anchor="middle" class="card-title">UCF101 dataset</text>
+<text x="250.0" y="218" text-anchor="middle" class="body">Selected subset: 20 activity classes</text>
+<rect x="590" y="155" width="430" height="130" rx="17" fill="#DDF3EF" stroke="#B7C7D8" stroke-width="2"/>
+<text x="805.0" y="189" text-anchor="middle" class="card-title">Group-based video split</text>
+<text x="805.0" y="218" text-anchor="middle" class="body">Train: 1,947  |  Validation: 437  |  Test: 326</text>
+<text x="805.0" y="239" text-anchor="middle" class="body">Video-level split assignments are reused</text>
+<path d="M430 220 H590" class="connector" marker-end="url(#arrow)"/>
+<path d="M805 285 V320 H470 V350" class="connector" marker-end="url(#arrow)"/>
+<path d="M805 320 H1210 V350" class="connector" marker-end="url(#arrow)"/>
+<rect x="220" y="350" width="500" height="130" rx="17" fill="#EEE7FA" stroke="#B7C7D8" stroke-width="2"/>
+<text x="470.0" y="384" text-anchor="middle" class="card-title">RGB frame preprocessing</text>
+<text x="470.0" y="413" text-anchor="middle" class="body">Uniform frame sampling</text>
+<text x="470.0" y="434" text-anchor="middle" class="body">Letterbox resize to 112 x 112</text>
+<rect x="990" y="350" width="440" height="130" rx="17" fill="#E4F1F4" stroke="#B7C7D8" stroke-width="2"/>
+<text x="1210.0" y="384" text-anchor="middle" class="card-title">Pose feature extraction</text>
+<text x="1210.0" y="413" text-anchor="middle" class="body">MediaPipe Pose landmarks</text>
+<text x="1210.0" y="434" text-anchor="middle" class="body">Landmarks converted to feature vectors</text>
+<path d="M470 480 V515 H280 V540" class="connector" marker-end="url(#arrow)"/>
+<path d="M470 515 H800 V540" class="connector" marker-end="url(#arrow)"/>
+<path d="M1210 480 V515 H1320 V540" class="connector" marker-end="url(#arrow)"/>
+<rect x="80" y="540" width="400" height="155" rx="17" fill="#DCEBFA" stroke="#B7C7D8" stroke-width="2"/>
+<text x="280.0" y="574" text-anchor="middle" class="card-title">CNN spatial baseline</text>
+<text x="280.0" y="603" text-anchor="middle" class="body">Sampled RGB frames -&gt; CNN</text>
+<text x="280.0" y="624" text-anchor="middle" class="body">Learns spatial appearance patterns</text>
+<rect x="600" y="540" width="400" height="155" rx="17" fill="#DDF3EF" stroke="#B7C7D8" stroke-width="2"/>
+<text x="800.0" y="574" text-anchor="middle" class="card-title">CNN-LSTM temporal baseline</text>
+<text x="800.0" y="603" text-anchor="middle" class="body">CNN frame features -&gt; LSTM</text>
+<text x="800.0" y="624" text-anchor="middle" class="body">Single model, trained for 20 epochs</text>
+<rect x="1120" y="540" width="400" height="155" rx="17" fill="#EEE7FA" stroke="#B7C7D8" stroke-width="2"/>
+<text x="1320.0" y="574" text-anchor="middle" class="card-title">Pose + Random Forest baseline</text>
+<text x="1320.0" y="603" text-anchor="middle" class="body">MediaPipe pose features -&gt; Random Forest</text>
+<text x="1320.0" y="624" text-anchor="middle" class="body">300 trees</text>
+<path d="M280 695 V735 H800" class="connector"/>
+<path d="M800 695 V735" class="connector"/>
+<path d="M1320 695 V735 H800" class="connector"/>
+<path d="M800 735 V770" class="connector" marker-end="url(#arrow)"/>
+<rect x="300" y="770" width="1000" height="125" rx="17" fill="#FFF1D6" stroke="#E4C98C" stroke-width="2"/>
+<text x="800.0" y="804" text-anchor="middle" class="card-title">Common validation evaluation (437 videos)</text>
+<text x="800.0" y="833" text-anchor="middle" class="body">Accuracy  |  Macro precision  |  Macro recall  |  Macro F1  |  Weighted F1</text>
+<text x="800.0" y="854" text-anchor="middle" class="body">Same saved validation split for all three models</text>
+<path d="M800 895 V915 H500 V930" class="connector" marker-end="url(#arrow)"/>
+<path d="M800 915 H1100 V930" class="connector" marker-end="url(#arrow)"/>
+<rect x="240" y="930" width="520" height="60" rx="17" fill="#FFFFFF" stroke="#B7C7D8" stroke-width="2"/>
+<text x="500.0" y="964" text-anchor="middle" class="card-title">Validation and test metric tables + charts</text>
+<rect x="840" y="930" width="520" height="60" rx="17" fill="#FFFFFF" stroke="#B7C7D8" stroke-width="2"/>
+<text x="1100.0" y="964" text-anchor="middle" class="card-title">CNN and CNN-LSTM training curves</text>
+<text x="800" y="1018" text-anchor="middle" class="small">The 326-video test split was evaluated once after validation-based model comparison; test metrics are reported separately.</text>
+</svg>
